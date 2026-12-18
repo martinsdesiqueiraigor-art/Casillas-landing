@@ -200,7 +200,7 @@ footer{padding-bottom:90px}
   <div class="brand">Casillas<small>Plataforma de Usinagem CNC</small></div>
   <a class="btn or" data-link="code">Testar o Code</a>
  </div>
- <nav class="menu wrap"><a href="#inicio">Início</a><a href="#modulos">Módulos</a><a href="#telas">Telas</a><a href="#fabrica-mod">Casillas Fábrica</a><a href="#faq">Perguntas</a><a href="#contato">Redes sociais</a></nav>
+ <nav class="menu wrap"><a href="#inicio">Início</a><a href="#modulos">Módulos</a><a href="/baixar/">Baixar</a><a href="#telas">Telas</a><a href="#fabrica-mod">Casillas Fábrica</a><a href="#faq">Perguntas</a><a href="#contato">Redes sociais</a></nav>
 </header>
 <main class="wrap" id="inicio">
  <section>
@@ -229,12 +229,12 @@ footer{padding-bottom:90px}
  <section>
   <div class="card box">
    <div><h2>Instale o Casillas Code</h2><p>Abra o endereço no celular ou no computador e, no menu do navegador, escolha “Instalar app” ou “Adicionar à tela inicial”.</p></div>
-   <a class="btn or" data-link="code">Abrir code.casillas.com.br</a>
+   <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn or" data-link="code">Abrir code.casillas.com.br</a><a class="btn" href="/baixar/">Baixar para Windows</a></div>
   </div>
  </section>
 <section id="faq">
   <h2>Perguntas frequentes</h2>
-  <details class="faq"><summary>Preciso instalar algo?</summary><p>Não para começar. O Code, o CAM rápido, a Academy e o Macro abrem no navegador. O CAM completo e o Assist são para Windows.</p></details>
+  <details class="faq"><summary>Preciso instalar algo?</summary><p>Não para começar. O Code, o CAM rápido, a Academy e o Macro abrem no navegador. Para o computador da empresa, <a href="/baixar/" style="color:var(--or)">baixe o Casillas Code para Windows</a>, com o CAM completo. O Assist também é para Windows.</p></details>
   <details class="faq"><summary>Quais controles são atendidos?</summary><p>Fanuc e Siemens, para fresa e torno.</p></details>
   <details class="faq"><summary>A simulação garante que não há colisão?</summary><p>Não. A simulação é 3 eixos, em grade de alturas, e serve de apoio. Ela não substitui a verificação do programa antes de rodar na máquina.</p></details>
   <details class="faq"><summary>Funciona no celular?</summary><p>Sim, as telas se adaptam ao celular. Para editar programas grandes, o computador é mais confortável.</p></details>
@@ -251,7 +251,7 @@ footer{padding-bottom:90px}
   </div>
 </section>
 </main>
-<footer><div class="wrap">Casillas · Piracicaba/SP · casillas.usinagem.br@gmail.com<br>Produto independente, sem vínculo com fabricantes de máquinas ou de controles CNC citados.</div></footer>
+<footer><div class="wrap"><div class="links"><a href="/baixar/">Baixar para Windows</a><a href="https://code.casillas.com.br/" target="_blank" rel="noopener">Code no navegador</a></div>Casillas · Piracicaba/SP · casillas.usinagem.br@gmail.com<br>Produto independente, sem vínculo com fabricantes de máquinas ou de controles CNC citados.</div></footer>
 <nav class="tabbar" aria-label="Atalhos">
  <a href="#inicio"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Início</a>
  <a data-link="code"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM11 11l-2 3 2 3m3-6 2 3-2 3"/></svg>Code</a>
@@ -288,6 +288,7 @@ MODS.forEach(([id,nome,resumo,selo,cat,cor,img,botao,url,feats,quem,shots])=>{
  el.innerHTML=`<button class="head" aria-expanded="false" aria-controls="p-${id}"><img src="${img}" alt=""><span class="txt"><b>${nome}</b><span>${resumo}</span></span>${selo?`<i>${selo}</i>`:""}<em>Conheça</em></button>
  <div class="panel" id="p-${id}"><div><h4>O que faz</h4><ul>${feats.map(f=>`<li>${f}</li>`).join("")}</ul><h4>Para quem</h4><p>${quem}</p><a class="btn or">${botao}</a></div>${shots?`<div class="shots">${shots.map(s=>`<img data-shot="${s}">`).join("")}</div>`:""}</div>`;
  const a=el.querySelector(".panel a");url.startsWith("http")?point(a,url):a.href=url;
+ if(id=="code"||id=="cam")a.insertAdjacentHTML("afterend",` <a class="btn" href="/baixar/">Baixar para Windows</a>`);
  if(id=="fabrica-mod")a.insertAdjacentHTML("afterend",` <a class="btn" target="_blank" rel="noopener" href="${zap("Quero o Casillas Fábrica na minha empresa")}">Quero na minha fábrica</a>`);
  el.querySelector(".head").onclick=()=>toggle(id);
  (id=="fabrica-mod"?document.querySelector("#fabrica"):grid).append(el);
