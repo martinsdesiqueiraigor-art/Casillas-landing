@@ -1,0 +1,6 @@
+# DIST-01: link curto para o instalador do Casillas Code (sempre a última Release do GitHub).
+# Se um dia o instalador sair do GitHub, só esta linha muda.
+/baixar/windows https://github.com/martinsdesiqueiraigor-art/CNCSTUDIO/releases/latest/download/CasillasCode-Setup.exe 302
+# Endereço em inglês leva para a página de download (o /download/Casillas.apk continua servindo o arquivo)
+/download /baixar/ 302
+/download/ /baixar/ 302
